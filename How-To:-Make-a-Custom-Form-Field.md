@@ -33,7 +33,7 @@ Trestle.configure do |config|
 end
 ```
 
-Then in your resource config file (i.e. `app/admin/blackmails.rb`)
+Restart your server and you can now use it in your resource config file (i.e. `app/admin/blackmails.rb`)
 
 ```Ruby
 Trestle.resource(:blackmails) do
