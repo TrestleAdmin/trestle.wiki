@@ -30,8 +30,6 @@ Trestle.configure do |config|
   #
   # config.form_field :custom, CustomFormField
   config.form_field :monetize, MonetizeField
-
-  # ...
 end
 ```
 
