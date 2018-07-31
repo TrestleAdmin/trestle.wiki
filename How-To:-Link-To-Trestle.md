@@ -14,6 +14,6 @@ warheads_admin_index GET    /warheads(.:format)          warheads_admin/admin#in
 
 Then from within your application add the trestle prefix to your routes:
 
-```Haml
+```HAML
 %= link_to 'Build a New Warhead for Fun and Profit!', trestle.new_warheads_admin
 ```
