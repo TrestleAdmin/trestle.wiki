@@ -12,7 +12,7 @@ warheads_admin_index GET    /warheads(.:format)          warheads_admin/admin#in
                      DELETE /warheads/:id(.:format)      warheads_admin/admin#destroy
 ```
 
-Then from within your application add the trestle prefix to your routes:
+Then from within your application add the `trestle` prefix to your routes:
 
 ```HAML
 %p= link_to 'Build a New Warhead for Fun and Profit!', trestle.new_warheads_admin_path
