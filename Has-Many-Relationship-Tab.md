@@ -6,7 +6,7 @@ There is a plan to eventually implement a "subresource" feature, allowing easy m
 
 I'll use an example below of a Project that has_many Tasks. First we'll add the tab and table on the parent resource:
 
-```
+```ruby
 Trestle.resource(:projects) do
   form do |project|
     tab :project do
@@ -30,7 +30,7 @@ end
 
 The "New Task" link is probably the most complicated bit, but we want to ensure that we pass the project id as a parameter when building the task. To actually use this, we need to override the `build_instance` block in the child (Task) resource:
 
-```
+```ruby
 Trestle.resource(:tasks) do
   build_instance do |attrs, params|
     scope = params[:project_id] ? Project.find(params[:project_id]).tasks : Task
@@ -43,7 +43,7 @@ This uses the Project association to build the new task if the project id is pro
 
 A couple of potential improvements are to load the task form within a dialog (which may or may not make sense for your use case), as well as to show the project select field depending on whether it has been previously set:
 
-```
+```ruby
 form dialog: true do |task|
   if task.project
     hidden_field :project_id
