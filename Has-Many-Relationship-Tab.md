@@ -1,5 +1,5 @@
 ## Question
-How do you add a has_many tab to manage relationships of a model.
+How do you add a has_many tab to manage relationships of a model?
 
 ## Answer
 There is a plan to eventually implement a "subresource" feature, allowing easy management of has_many associations, either inline or from a separate form. However here is how you would accomplish it in the mean time.
