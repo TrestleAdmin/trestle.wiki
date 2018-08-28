@@ -14,8 +14,8 @@ You can use the block version of group to give priority to a group as well.
 
 ```ruby
 menu do
-  group :group_name, priority: :last do
-    item :resource, icon: "fa fa-star", priority: :first
+  group :group_name, priority: 100 do
+    item :resource, icon: "fa fa-star", priority: 1
   end
 end
 ```
