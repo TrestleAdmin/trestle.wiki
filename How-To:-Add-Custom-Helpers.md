@@ -2,7 +2,7 @@ Create a new helper file like `app/helpers/custom_trestle_helper.rb` and put som
 
 ```Ruby
 module CustomTrestleHelper
-  def panel(options)
+  def custom_helper(options)
     options = options.reverse_merge({
       state: 'default',
       heading: nil,
@@ -35,10 +35,10 @@ Trestle.resource(:launch_codes) do
   # ...
 
   form do |launch_code|
-    panel({state: 'danger',heading: 'Top Secret'}) do
+    concat(custom_helper({state: 'danger',heading: 'Top Secret'}) do
       text_field :code
       text_field :code_confirmation
-    end
+    end)
   end
 end
 ```
