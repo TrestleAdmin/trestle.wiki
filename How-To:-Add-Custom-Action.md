@@ -14,6 +14,15 @@ Trestle.resource(:missiles) do
     end
   end
 
+  table do
+    # ...
+    actions do |toolbar, instance, admin|
+      toolbar.edit if admin && admin.actions.include?(:edit)
+      toolbar.delete if admin && admin.actions.include?(:destroy)
+      toolbar.link 'Launch', admin.path(:launch, id: instance.id), class: 'btn btn-danger'
+    end
+  end
+
   controller do
     def launch
       missile = admin.find_instance(params)
