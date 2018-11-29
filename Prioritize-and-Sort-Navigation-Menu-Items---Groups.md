@@ -1,3 +1,7 @@
+# Menu Priority
+
+ You can use ```:first```, ```:last``` or any integer number.
+
 # Menu Item Priority
 
 This will contribute to sorting of the group as well.
