@@ -31,9 +31,9 @@ Trestle.configure do |config|
     render "admin/header"
   end
   # ...
-  require 'trestle-devise/controller_methods'
-  Trestle::ApplicationController.send(:include, Trestle::Auth::ControllerMethods)
 end
+require 'trestle-devise/controller_methods'
+Trestle::ApplicationController.send(:include, Trestle::Auth::ControllerMethods)
 ```
 
 Optionally, add the custom header that allows folks to log out of devise `app/views/admin/_header.html.haml`:
