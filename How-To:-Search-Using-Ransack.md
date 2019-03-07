@@ -27,8 +27,8 @@ content_for(:title, t("admin.titles.index", default: "Listing %{pluralized_model
       = f.submit "Search", class: 'btn btn-primary'
       = link_to 'Reset', admin.path(:index)
 
- -# Wrap this render in a non_haml block makes it work
--# This is because the layout that we are rendering in is not haml....I think - WTC 11/29/17
+-# Wrap this render in a non_haml block makes it work
+-# This is because the layout that we are rendering in is not haml....I think
 - non_haml do 
   = render layout: "layout" do
     = render "table"
