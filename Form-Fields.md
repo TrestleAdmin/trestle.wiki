@@ -14,3 +14,17 @@ select :state, resource_states
 ```ruby
 static_field :updated_at, resource.updated_at
 ```
+
+# CheckBox Field
+```ruby
+check_box :is_true?
+```
+# Email Field
+```ruby
+email_field :email
+```
+
+# Telephone Field
+```ruby
+telephone_field :mobile
+```
