@@ -19,7 +19,9 @@ Trestle.resource(:missiles) do
     actions do |toolbar, instance, admin|
       toolbar.edit if admin && admin.actions.include?(:edit)
       toolbar.delete if admin && admin.actions.include?(:destroy)
-      toolbar.link 'Launch', admin.path(:launch, id: instance.id), class: 'btn btn-danger'
+      toolbar.link 'Launch', instance, action: :launch, method: :post, style: :primary, icon: "fa fa-check" if instance.pending?
+  end
+end
     end
   end
 
