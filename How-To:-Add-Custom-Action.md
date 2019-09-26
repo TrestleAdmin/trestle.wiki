@@ -20,8 +20,6 @@ Trestle.resource(:missiles) do
       toolbar.edit if admin && admin.actions.include?(:edit)
       toolbar.delete if admin && admin.actions.include?(:destroy)
       toolbar.link 'Launch', instance, action: :launch, method: :post, style: :primary, icon: "fa fa-check" if instance.pending?
-  end
-end
     end
   end
 
