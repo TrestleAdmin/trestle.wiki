@@ -1,4 +1,4 @@
-This guide will allow you to sort/reorder your model's has_many associations.
+This guide will allow you to drag & drop to reorder your model's has_many associations.
 
 We will be using jQuery Sortable for frontend and nested attributes to handle the backend.
 
@@ -12,7 +12,7 @@ Download the plugin here: https://github.com/johnny/jquery-sortable. This guide 
 Once downloaded, place the `jquery-sortable.js` file in `app/assets/javascripts/`.
 
 Add the following to your `custom.js.erb` file:
-```
+```javascript
 //= require "jquery-sortable"
 
 Trestle.init(function() {
@@ -41,7 +41,7 @@ The code does 2 things here:
 We will not be using the the jQuery Sortable styling because our tables are already styled and we want to make the integration as seamless as possible.
 
 However, we do need a few things for the drag and drop animation to look good. Place the following in your `_custom.scss` file:
-```
+```scss
 body.dragging, body.dragging * {
   cursor: move !important;
 }
@@ -72,7 +72,7 @@ Let's say we have a model called `Project` that has many `Tasks`. For everything
 
 ## 3. Preparing our controllers
 We'll need to authorise passing of our nested attributes. Open the `projects_admin.rb` and permit `tasks_attributes` params. Something like this:
-```
+```ruby
   params do |params|
     params.require(:project).permit(
       :name,
@@ -91,7 +91,7 @@ We need to add an additional column to our table. This column will do 2 things:
 2. Store the current row's position
 
 Do do this, create the file `app/columns/sortable_column.rb` and paste the following code:
-```
+```ruby
 class SortableColumn < Trestle::Table
   attr_reader :table, :field, :options
 
@@ -126,7 +126,7 @@ end
 ```
 
 Now we need to register this class so that we can use it in our Trestle tables. Paste the following at the end of your `trestle.rb` file:
-```
+```ruby
 class Trestle::Table::Builder
   def sortable_column(field, options)
     table.columns << SortableColumn.new(table, field, options)
@@ -135,7 +135,7 @@ end
 ```
 
 Now we can add the `sortable_column` to our tables. Like so:
-```
+```ruby
 table collection: project.tasks.ordered, admin: :tasks, class: "sortable-table" do
   sortable_column :position, collection: [:project, :tasks]
   column :description
