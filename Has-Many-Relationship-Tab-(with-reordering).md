@@ -144,6 +144,7 @@ end
 ```
 A few things are happening here:
 * We are using `project.tasks.ordered` as collection. This is to ensure that our tasks are always ordered by the `position` field.
+* We add the `sortable-table` CSS class to add drag and drop capabilities to our table.
 * We are using the `sortable_column` that we just created.
 	* The first parameter is the name of the field that will hold the actual position.
 	* The second parameter is used to define the relationship between `Project` and `Task`. The first part has to be singular and the second part has to be plural. Otherwise it will not work properly.
