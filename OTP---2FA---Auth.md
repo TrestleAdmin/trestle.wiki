@@ -1,6 +1,5 @@
 Using the Trestle-Auth gem you can add Two Factor Authetication:
-
-## Follow the steps in this guide: https://www.driftingruby.com/episodes/two-factor-authentication
+Follow the steps in this guide: https://www.driftingruby.com/episodes/two-factor-authentication
 
 ## views/admin/_otp.html.erb
 ```ruby
@@ -15,7 +14,8 @@ Using the Trestle-Auth gem you can add Two Factor Authetication:
 ```
 
 ### config/initializers/trestle.rb
-```rubyconfig.hook('auth.login.form') do
+```ruby
+config.hook('auth.login.form') do
   render 'admin/otp'
 end
 ```
@@ -71,7 +71,7 @@ class Trestle::Auth::SessionsController < Trestle::ApplicationController
 end
 ```
 
-Generate auth for already created models
+## Generate auth for already created models
 ```ruby
 Administrator.find_each { |a| a.update_attribute(:otp_secret_key, Administrator.otp_random_secret) }
 ```
