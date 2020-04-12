@@ -1,3 +1,7 @@
+I've created a Gem to simplify the process, follow the guide on: https://github.com/McRipper/trestle-auth-otp
+
+--------------------
+
 Using the Trestle-Auth gem you can add Two Factor Authetication:
 Follow the steps in this guide: https://www.driftingruby.com/episodes/two-factor-authentication
 
