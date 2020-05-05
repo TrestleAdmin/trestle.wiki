@@ -39,22 +39,21 @@ Trestle.resource(:users) do
     end
   end
 
-  controller do
-    # If just the profile information (first name, last name, etc.) changes,
-    # remove password from params. Otherwise update action throws an error,
-    # because of a blank password.
-    def update
-      if params[:user][:password].blank? && params[:user][:password_confirmation].blank?
-        params[:user].delete(:password)
-        params[:user].delete(:password_confirmation)
-      end
+  # Remove the password & confirmation from the attributes if they were left blank
+  update_instance do |instance, attrs|
+    if attrs[:password].blank?
+      attrs.delete(:password)
+      attrs.delete(:password_confirmation) if attrs[:password_confirmation].blank?
+    end
 
-      super
+    instance.assign_attributes(attrs)
+  end
+
+  # Log back in (may be required after a password update) if the current user was updated
+  after_action on: :update do
+    if Devise.sign_in_after_reset_password && instance == current_user
+      login!(instance)
     end
   end
 end
 ```
-
-By overwriting the `update` method, you're now able to update profile (user) information and/or resetting a password.
-
-For creating a user, both tabs have to be filled out.
