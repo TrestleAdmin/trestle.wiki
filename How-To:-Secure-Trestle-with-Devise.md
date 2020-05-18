@@ -1,8 +1,8 @@
 ### Integration with trestle-auth
 
-As of version 4.0 of [trestle-auth](https://github.com/TrestleAdmin/trestle-auth), Devise integration is now properly supported. See the [trestle-auth README](https://github.com/TrestleAdmin/trestle-auth#option-2-devise-integration) for instructions.
+As of version 0.4.0 of [trestle-auth](https://github.com/TrestleAdmin/trestle-auth), Devise integration is now properly supported. See the [trestle-auth README](https://github.com/TrestleAdmin/trestle-auth#option-2-devise-integration) for instructions.
 
-### Previous solution (no trestle-auth or < 4.0)
+### Previous solution (trestle-auth not used, or < 0.4.0)
 
 Create a `lib/trestle-devise/controller_methods.rb` file. Add the following contents, customizing the before_action(s) to suit your particular needs:
 
