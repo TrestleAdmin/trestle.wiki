@@ -45,7 +45,7 @@ However, we do need a few things for the drag and drop animation to look good. P
 body.dragging, body.dragging * {
   cursor: move !important;
 }
-// Trestle applies a bacground when your curser hovers table rows. We need to remove that, otherwise the drag and drop animation is jittery.
+// Trestle applies a background when your curser hovers table rows. We need to remove that, otherwise the drag and drop animation is jittery.
 body.dragging table.sortable-table tr {
   background-color: #FFFFFF !important;
 }
