@@ -22,7 +22,7 @@ Make trestle aware of it by updating your `config/initializers/trestle.rb`:
 ```Ruby
 Trestle.configure do |config|
   # ...
-  config.helpers = [CustomTrestleHelper]
+  config.helper CustomTrestleHelper
 end
 ```
 
