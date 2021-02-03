@@ -33,3 +33,8 @@ telephone_field :mobile
 ```ruby
 collection_check_boxes :resource_ids, Resource.all, :id, :name
 ```
+
+# Collection Radio Buttons
+```ruby
+collection_radio_buttons :resource_id, Resource.all, :id, :name
+```
