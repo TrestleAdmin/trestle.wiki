@@ -28,3 +28,8 @@ email_field :email
 ```ruby
 telephone_field :mobile
 ```
+
+# Collection CheckBoxes
+```ruby
+collection_check_boxes :resource_ids, Resource.all, :id, :name
+```
