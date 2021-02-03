@@ -38,3 +38,12 @@ collection_check_boxes :resource_ids, Resource.all, :id, :name
 ```ruby
 collection_radio_buttons :resource_id, Resource.all, :id, :name
 ```
+
+# Collection Select
+```ruby
+collection_select :resource_id, Resource.all, :id, :name
+```
+optional 
+```ruby
+{ multiple: true }
+```
