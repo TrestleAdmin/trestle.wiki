@@ -47,3 +47,8 @@ optional
 ```ruby
 { multiple: true }
 ```
+
+# Color Field
+```ruby
+color_field :paint_color
+```
