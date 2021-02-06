@@ -91,3 +91,8 @@ number_field :group_size
 ```ruby
 password_field :password
 ```
+
+# Tag Select
+```ruby
+ tag_select :post_tags
+```
