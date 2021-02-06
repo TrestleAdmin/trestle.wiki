@@ -106,3 +106,8 @@ password_field :password
 ```ruby
  time_field :start_at
 ```
+
+# Time Select
+```ruby
+ time_select :start_at
+```
