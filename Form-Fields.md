@@ -121,3 +121,8 @@ password_field :password
 ```ruby
  url_field :site_url
 ```
+
+# Week Field
+```ruby
+ week_field :during_week
+```
