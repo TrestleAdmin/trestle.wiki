@@ -111,3 +111,8 @@ password_field :password
 ```ruby
  time_select :start_at
 ```
+
+# Time Zone Select
+```ruby
+ time_zone_select :current_time_zone
+```
