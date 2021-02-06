@@ -116,3 +116,8 @@ password_field :password
 ```ruby
  time_zone_select :current_time_zone
 ```
+
+# URL Field
+```ruby
+ url_field :site_url
+```
