@@ -62,3 +62,7 @@ date_field :date_from
 ```ruby
 date_select :date_to
 ```
+# Datetime Field
+```ruby
+datetime_field :game_start
+```
