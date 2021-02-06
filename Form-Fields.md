@@ -101,3 +101,8 @@ password_field :password
 ```ruby
  text_area :content
 ```
+
+# Time Field
+```ruby
+ time_field :start_at
+```
