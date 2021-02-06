@@ -86,3 +86,8 @@ month_field :season_start
 ```ruby
 number_field :group_size
 ```
+
+# Password Field
+```ruby
+password_field :password
+```
