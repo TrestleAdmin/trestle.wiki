@@ -96,3 +96,8 @@ password_field :password
 ```ruby
  tag_select :post_tags
 ```
+
+# Text Area
+```ruby
+ text_area :content
+```
