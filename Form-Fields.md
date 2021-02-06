@@ -76,3 +76,8 @@ datetime_select :game_start
 ```ruby
 file_field :image
 ```
+
+# Month Field
+```ruby
+month_field :season_start
+```
