@@ -71,3 +71,8 @@ datetime_field :game_start
 ```ruby
 datetime_select :game_start
 ```
+
+# File Field
+```ruby
+file_field :image
+```
