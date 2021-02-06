@@ -81,3 +81,8 @@ file_field :image
 ```ruby
 month_field :season_start
 ```
+
+# Number Field
+```ruby
+number_field :group_size
+```
