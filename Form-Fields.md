@@ -52,7 +52,13 @@ optional
 ```ruby
 color_field :paint_color
 ```
+
 # Date Field
 ```ruby
 date_field :date_from
+```
+
+# Date Select
+```ruby
+date_select :date_to
 ```
