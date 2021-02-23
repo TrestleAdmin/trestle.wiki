@@ -9,17 +9,17 @@ Make a custom resource index view at `app/views/trestle/resource/index.html.haml
 ```
 - content_for(:title, t("admin.titles.index", default: "Listing %{pluralized_model_name}", model_name: admin.model_name.titleize, pluralized_model_name: admin.model_name.plural.titleize)) do
 
- - content_for(:primary_toolbar) do
-  = link_to admin.path(:new), class: "btn btn-default btn-lg" do
-    = icon("fa fa-plus")
-    %span.sr-only= t("admin.buttons.new", default: "New %{model_name}", model_name: admin.model_name)
+  - content_for(:primary_toolbar) do
+    = link_to admin.path(:new), class: "btn btn-default btn-lg" do
+      = icon("fa fa-plus")
+      %span.sr-only= t("admin.buttons.new", default: "New %{model_name}", model_name: admin.model_name)
   - end unless admin.readonly?
 
- - content_for(:utilities) do
-  = render "scopes" if admin.scopes.any?
+  - content_for(:utilities) do
+    = render "scopes" if admin.scopes.any?
 - end if admin.scopes.any?
 
- - content_for :sidebar do
+- content_for :sidebar do
   - if admin.search_form
     %h1 Search
     = search_form_for @q, url: admin.path(:index), builder: NoErrorsFormBuilder do |f|
