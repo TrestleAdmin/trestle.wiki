@@ -7,7 +7,7 @@ gem 'ransack'
 Make a custom resource index view at `app/views/trestle/resource/index.html.haml`:
 
 ```
-content_for(:title, t("admin.titles.index", default: "Listing %{pluralized_model_name}", model_name: admin.model_name.titleize, pluralized_model_name: admin.model_name.plural.titleize))
+- content_for(:title, t("admin.titles.index", default: "Listing %{pluralized_model_name}", model_name: admin.model_name.titleize, pluralized_model_name: admin.model_name.plural.titleize)) do
 
  - content_for(:primary_toolbar) do
   = link_to admin.path(:new), class: "btn btn-default btn-lg" do
@@ -45,14 +45,14 @@ module RansackableAdminBuilder
     admin.search_form = Trestle::Form.new(&block)
   end
 
-   def ransackable(base_collection=nil)
+  def ransackable(base_collection=nil)
     q = nil
 
-     before_action do
+    before_action do
       @q = q
     end
 
-     collection do |params|
+    collection do |params|
       if base_collection.nil?
         q = model.search(params[:q])
       else
@@ -63,8 +63,6 @@ module RansackableAdminBuilder
   end
 end
 Trestle::Resource::Builder.send(:prepend, RansackableAdminBuilder)
-
-
 
 module Trestle
   class Resource
@@ -92,4 +90,3 @@ Trestle.resource(:users) do
   # ...
 end
 ```
-
