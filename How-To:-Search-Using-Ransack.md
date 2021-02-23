@@ -6,7 +6,7 @@ gem 'ransack'
 
 Make a custom resource index view at `app/views/trestle/resource/index.html.haml`:
 
-```
+```Ruby
 - content_for(:title, t("admin.titles.index", default: "Listing %{pluralized_model_name}", model_name: admin.model_name.titleize, pluralized_model_name: admin.model_name.plural.titleize))
 
 - content_for(:primary_toolbar) do
