@@ -57,3 +57,25 @@ end
 ```
 
 I hope that all helps. You're definitely right about the documentation lacking right now, and it's taking way too long for me to get it out. However I've recently restructured my current WIP and it's making things progress much smoother.
+
+# If You want to use scoped resources prefix the the class name with module name and "/":
+
+```ruby
+Trestle.resource(:projects) do
+  form do |project|
+    tab :project do
+      text_field :name
+      text_area :description
+    end
+
+    tab :tasks, badge: project.tasks.size do
+      table project.tasks, admin: 'custom_scope/tasks' do
+        column :description, link: true
+        column :done, align: :center
+        column :created_at, align: :center
+        actions
+      end
+    end
+  end
+end
+```
