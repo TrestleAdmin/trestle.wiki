@@ -39,3 +39,15 @@ Note that if you want to remove the "New resource" button to prevent resources f
 Trestle.resource(:articles) do
   remove_action :new, :create
 ```
+
+## Q: How can I link back to a model in the main app?
+
+A: If you need to create a button that brings you to the resource in the "frontend" using the Rails routes you can use the follow (given `model` is your admin instance):
+
+_`/app/admin/model_admin.rb`_
+```ruby
+  unless model.new_record?
+    concat content_tag(:hr)
+    concat link_to("Preview", Rails.application.routes.url_helpers.model_path(model), class: "btn btn-primary", target: :_blank)
+  end
+```
