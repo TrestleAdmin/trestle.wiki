@@ -1,5 +1,6 @@
 ## Question
-How do I add a select field to search and manage tags?
+
+How do I add a select field to search and manage tags with [ActsAsTaggableOn gem](https://github.com/mbleigh/acts-as-taggable-on)?
 
 ## Answer
 
