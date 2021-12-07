@@ -52,7 +52,7 @@ class PrintWarheadAdminPath < ActiveJob::Base
 end
 ```
 
-## Link from trestle back to your application
+## Link from Trestle back to your application
 
 If you want to link to your application from Trestle, use the `main_app` prefix:
 
