@@ -1,4 +1,4 @@
-# Welcome to the wiki for the Trestle Admin project!
+# Welcome to the Wiki for the Trestle Admin project!
 
 Full documentation is coming soon.
 
