@@ -21,7 +21,12 @@ en:
           index: "Authority Cards"
         titles:
           index: "List of Authority cards"
+        table:
+          headers:
+            auth: "Authority"
 ```
+
+Similarly, to rename the `header_text` of a column in a resource admin table, set the translation for `en.admin.<model>.table.headers.<column field name>` [(see code)](https://github.com/TrestleAdmin/trestle/blob/fbcc5ecbd95c0abc9955a1569ab4999d16a19411/lib/trestle/table/column.rb#L95).
 
 ## Q: How can I remove the Add / Delete Buttons?
 
