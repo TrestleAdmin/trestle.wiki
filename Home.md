@@ -51,3 +51,21 @@ unless model.new_record?
   concat link_to("Preview", Rails.application.routes.url_helpers.model_path(model), class: "btn btn-primary", target: :_blank)
 end
 ```
+
+## Q: How can I add several separate resource admins for the same ActiveRecord model?
+
+A: To add separate `admin_resources` create separate admin files and pass the model (Product in the example) as the `model:` parameter:
+
+```ruby
+# app/admin/test_product_admin.rb
+Trestle.resource(:test_product, model: Product) do
+...
+end
+
+# app/admin/real_product_admin.rb
+Trestle.resource(:real_product, model: Product) do
+...
+end
+```
+
+Source: [Issue 370](https://github.com/TrestleAdmin/trestle/issues/370)
