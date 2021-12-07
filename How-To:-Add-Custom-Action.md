@@ -1,8 +1,16 @@
+There are at least 3 places where you might want to add actions in Trestle:
+
+ * Table actions: Are shown in the ActionColumn (usually right-most) and act on the current row/member
+ * Form actions: Shown below the form and act upon the current instance/member
+ * Collection actions: Show in the top right above the table and are independent of a particular object instance (thus `collection action`)
+
 Just like in the normal Rails framework, adding a custom action requires:
 
 * Adding a route
 * Adding an action to the controller
 * Linking to that action
+
+# Example 1: Adding actions to form and table (Member action)
 
 ```Ruby
 Trestle.resource(:missiles) do
@@ -37,3 +45,28 @@ Trestle.resource(:missiles) do
   end
 end
 ```
+
+# Example 2: Adding a collection action
+
+```ruby
+Trestle.resource(:missiles) do
+  # ...
+  controller do
+    def index
+      toolbar(:primary) do |t|
+        t.link("Launch all", admin.path(:launch_all))
+      end
+    end
+
+    def launch_all
+      # ...
+    end
+  end
+
+  routes do
+    get :launch_all, on: :collection
+  end
+end
+```
+
+Source: [Issue #186](https://github.com/TrestleAdmin/trestle/issues/186)
