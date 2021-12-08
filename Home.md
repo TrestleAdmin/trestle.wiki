@@ -93,9 +93,9 @@ Trestle.resource(:<your model>) do
         admin.default_table_attributes.map.with_index do |attribute, index|
           case attribute.type
           when :association
-            puts "  column #{attribute.association_name.inspect}, sort: false"
+            puts "  column #{attribute.association_name.to_sym.inspect}, sort: false"
           else
-            puts "  column #{attribute.name.inspect}#{", link: true" if index.zero?}#{", align: :center" if [:datetime, :boolean].include?(attribute.type)}"
+            puts "  column #{attribute.name.to_sym.inspect}#{", link: true" if index.zero?}#{", align: :center" if [:datetime, :boolean].include?(attribute.type)}"
           end
         end
         puts "  actions"
