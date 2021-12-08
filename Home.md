@@ -79,7 +79,8 @@ Source: [Issue 370](https://github.com/TrestleAdmin/trestle/issues/370)
 
 A: When you add a `table do ... end` into your admin resource then the automatically generated columns will disappear. To get back to those default columns you can use the following code and copy the resulting text from your Rails log:
 
-```# /app/admin/<your model>_admin.rb
+```ruby
+# /app/admin/<your model>_admin.rb
 Trestle.resource(:<your model>) do
   controller do 
     def index
@@ -101,4 +102,6 @@ Trestle.resource(:<your model>) do
         puts "end"
       end
     end
+  end
+end
 ```
