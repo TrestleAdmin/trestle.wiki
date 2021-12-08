@@ -70,3 +70,31 @@ end
 ```
 
 Source: [Issue #186](https://github.com/TrestleAdmin/trestle/issues/186)
+
+## Example 3: Adding a form action without redefining form
+
+Similarly to example 2, you can patch the existing toolbar for forms:
+
+```ruby
+Trestle.resource(:missiles) do
+   # ...
+  controller do
+    def show
+      toolbar(:primary) do |t|
+        t.link("Launch", instance, action: :trigger, method: :post, icon: "fa fa-check")
+      end
+    end
+
+    def trigger
+      id = params[:id]
+      LaunchMissileJob.perform_later(missile_id: id)
+      flash[:message] = "Missile will be launched soon"
+      redirect_back fallback_location: admin.path(:show, id: id)
+    end
+  end
+
+  routes do
+    post :trigger, on: :member
+  end
+end
+```
