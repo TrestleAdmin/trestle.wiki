@@ -74,3 +74,31 @@ end
 ```
 
 Source: [Issue 370](https://github.com/TrestleAdmin/trestle/issues/370)
+
+## Q: How can I start with customizing the table definition?
+
+A: When you add a `table do ... end` into your admin resource then the automatically generated columns will disappear. To get back to those default columns you can use the following code and copy the resulting text from your Rails log:
+
+```# /app/admin/<your model>_admin.rb
+Trestle.resource(:<your model>) do
+  controller do 
+    def index
+      print_table
+    end
+
+    def print_table
+      Rails.logger.silence do
+        puts "table do"
+        admin.default_table_attributes.map.with_index do |attribute, index|
+          case attribute.type
+          when :association
+            puts "  column #{attribute.association_name.inspect}, sort: false"
+          else
+            puts "  column #{attribute.name.inspect}#{", link: true" if index.zero?}#{", align: :center" if [:datetime, :boolean].include?(attribute.type)}"
+          end
+        end
+        puts "  actions"
+        puts "end"
+      end
+    end
+```
