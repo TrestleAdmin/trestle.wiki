@@ -75,6 +75,21 @@ end
 
 Source: [Issue 370](https://github.com/TrestleAdmin/trestle/issues/370)
 
+## Q: How can I append additional fields or a sidebar to the form without losing the default fields?
+
+A: You can use the following
+
+```
+form do |item|
+  concat Trestle::Form::Automatic.new(admin).render(self, item)
+  # ... your additional fields/sidebar here ...
+end
+```
+
+Note: This really `concat`s  the rendering output (html), so this approach does not work for tables.
+
+Source: [Issue 346](https://github.com/TrestleAdmin/trestle/issues/346#issuecomment-789423144)
+
 ## Q: How can I start with customizing the table definition?
 
 A: When you add a `table do ... end` into your admin resource then the automatically generated columns will disappear. To get back to those default columns you can use the following code and copy the resulting text from your Rails log:
