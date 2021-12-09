@@ -200,3 +200,15 @@ Trestle.resource(:<your model>) do
   end
 end
 ```
+
+## Q: How can I adjust the pagination?
+
+A: You can customize the items per page by adding `paginates_per` 20 to your model.
+
+```ruby
+class Foo < ApplicationRecord
+  belongs_to :bar
+
+  paginates_per 20
+end
+```
