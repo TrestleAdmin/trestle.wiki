@@ -90,6 +90,86 @@ Note: This really `concat`s  the rendering output (html), so this approach does 
 
 Source: [Issue 346](https://github.com/TrestleAdmin/trestle/issues/346#issuecomment-789423144)
 
+## Q: Is there a way to reuse table definitions?
+
+A: Table definitions are available via the class method `tables[:index]` on the Admin Resource and can be reused by calling the builder method `table` with a name. For instance, if you want to create a tab in the admin view for the Project model, which shows the table from the TaskAdmin view:
+
+```ruby
+Trestle.resource(:projects) do
+  form do |project|
+    # ...
+
+    tab :tasks, badge: project.tasks.size do
+      table TasksAdmin.tables[:index], collection: project.tasks # Re-use existing table from TasksAdmin
+      concat admin_link_to("New Task", admin: :tasks, action: :new, params: { project_id: project }, class: "btn btn-success")
+    end
+  end
+end
+
+This is equivalent to: 
+
+```ruby
+Trestle.resource(:projects) do
+  form do |project|
+    tab :project do
+      text_field :name
+      text_area :description
+    end
+
+    tab :tasks, badge: project.tasks.size do
+      table project.tasks, admin: :tasks do
+        column :description, link: true
+        column :done, align: :center
+        column :created_at, align: :center
+        actions
+      end
+
+      concat admin_link_to("New Task", admin: :tasks, action: :new, params: { project_id: project }, class: "btn btn-success")
+    end
+  end
+end
+```
+
+This requires the top-level resource and table defined for all tasks:
+
+```ruby
+Trestle.resource(:tasks) do
+  table do # This defines TasksAdmin.tables[:index]
+    column :description, link: true
+    column :done, align: :center
+    column :created_at, align: :center
+    actions
+  end
+end
+```
+
+In many cases, your top-level table might include additional columns that you don't want to show on the sub-resource. In this you can define additional name tables on the top-level resource and reference them from the child resource.
+
+```ruby
+Trestle.resource(:tasks) do
+  # Default table (:index)
+  table do
+    column :project
+    column :description, link: true
+    column :done, align: :center
+    column :created_at, align: :center
+    actions
+  end
+
+  # Named table
+  table :project do
+    column :description, link: true
+    column :done, align: :center
+    column :created_at, align: :center
+    actions
+  end
+end
+```
+
+This keeps all of the table definitions in the one place.
+
+Source: [Issue 346](https://github.com/TrestleAdmin/trestle/issues/346#issuecomment-787679694)
+
 ## Q: How can I start with customizing the table definition?
 
 A: When you add a `table do ... end` into your admin resource then the automatically generated columns will disappear. To get back to those default columns you can use the following code and copy the resulting text from your Rails log:
