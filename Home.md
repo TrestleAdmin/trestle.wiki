@@ -212,3 +212,11 @@ class Foo < ApplicationRecord
   paginates_per 20
 end
 ```
+
+## Q: How can I adjust the rendering/representation/display of a column value?
+
+A: By default Trestle will use the [format_helper.rb](https://github.com/TrestleAdmin/trestle/blob/be01ce94429df4d5e2db98c393f3151d8cfe250c/app/helpers/trestle/format_helper.rb) to render a value. This allows for the following:
+
+* You can pass options for `:currency` and `:tags` to force rendering.
+* If the value is a ActiveModel instance (or more precisely something which responds to `:id`), the value is checked if it responds to one of the following methods (see `config.display_methods`): `[:display_name, :full_name, :name, :title, :username, :login, :email]` If the objects responds, then this will be used as the value otherwise `to_s` is used.
+* You can adjust the value to be rendered by passing a block to the `column` definition where you make from the object instance being displayed in the current row to the value to display.
