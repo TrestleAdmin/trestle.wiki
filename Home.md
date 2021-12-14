@@ -90,6 +90,69 @@ Note: This really `concat`s  the rendering output (html), so this approach does 
 
 Source: [Issue 346](https://github.com/TrestleAdmin/trestle/issues/346#issuecomment-789423144)
 
+## Q: How can I scope the records shown in a table view?
+
+A: To show subsets of the collection you can add a `scopes do` block to your Admin Resource which show as buttons which restrict the collection:
+
+```ruby
+Trestle.resource(:projects) do
+
+  scopes do
+    scope 'Finished projects', -> { Project.where(status: 'finished') }
+    scope 'Active projects', -> { Project.where(status: 'active') }
+    scope 'My projects', -> { Project.where(user: current_user) }
+  end
+
+end
+```
+
+Or more generically, if you have a model field which has a tag-like `status`:
+
+```ruby
+Trestle.resource(:projects) do
+  scopes do
+    Project.distinct.pluck(:status).each do |status|
+      scope status, -> { Project.where(status: status) }
+    end
+  end
+  ...
+```
+
+You can group the scopes by passing a `group` to the scope ([see Issue 322](https://github.com/TrestleAdmin/trestle/pull/322)):
+
+ ```ruby
+Trestle.resource(:projects) do
+
+  scopes do
+    scope 'Finished', -> { Project.where(status: 'finished') }, group: 'Project status'
+    scope 'Active', -> { Project.where(status: 'active') }, group: 'Project status'
+    scope 'My projects', -> { Project.where(user: current_user) }, group: 'Other'
+  end
+
+end
+```
+
+You can also pass additional options to the `scopes` block to change the way the scopes are rendered:
+
+The usage is effectively the same as in your example. Provide the group option on a scope to enable grouping, and additional options can be specified on the scopes call.
+
+```ruby
+# By default scope groups are shown as rows. If `layout: :column` is passed, then groups are shown in columns.
+scopes layout: :columns do
+  ...
+end
+
+# Disable grouping regardless of scope definitions:
+scopes group: false do
+  ...
+end
+
+# Add custom html classes to the scopes block
+scopes class: "scope-tags" do
+  ...
+end
+```
+
 ## Q: Is there a way to reuse table definitions?
 
 A: Table definitions are available via the class method `tables[:index]` on the Admin Resource and can be reused by calling the builder method `table` with a name. For instance, if you want to create a tab in the admin view for the Project model, which shows the table from the TaskAdmin view:
