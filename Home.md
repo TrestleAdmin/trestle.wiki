@@ -130,7 +130,7 @@ Trestle.resource(:projects) do
 end
 ```
 
-This requires the top-level resource and table defined for all tasks:
+Note: This requires the top-level resource and table to be explicitly defined (an implicit table won't work):
 
 ```ruby
 Trestle.resource(:tasks) do
