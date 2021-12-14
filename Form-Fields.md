@@ -77,6 +77,14 @@ datetime_select :game_start
 file_field :image
 ```
 
+To allow multiple files to be uploaded:
+
+```ruby
+file_field :attachments, multiple: true
+```
+
+The file_field helper works the same as the [corresponding Rails form helper](https://api.rubyonrails.org/v6.0.2.1/classes/ActionView/Helpers/FormHelper.html#method-i-file_field) (Source: [Issue 272](https://github.com/TrestleAdmin/trestle/issues/272)).
+
 # Month Field
 ```ruby
 month_field :season_start
