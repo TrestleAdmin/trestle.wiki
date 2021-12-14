@@ -56,11 +56,9 @@ form dialog: true do |task|
 end
 ```
 
-I hope that all helps. You're definitely right about the documentation lacking right now, and it's taking way too long for me to get it out. However I've recently restructured my current WIP and it's making things progress much smoother.
-
 ### Scoped resources
 
-If You want to use scoped resources prefix the the class name with module name and "/":
+If you want to use scoped resources, prefix the class name with module name and "/":
 
 ```ruby
 Trestle.resource(:projects) do
