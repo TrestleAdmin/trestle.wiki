@@ -111,7 +111,7 @@ Or more generically, if you have a model field which has a tag-like `status`:
 ```ruby
 Trestle.resource(:projects) do
   scopes do
-    Project.distinct.pluck(:status).each do |status|
+    Project.distinct.pluck(:status).reject(&:blank?).each do |status|
       scope status, -> { Project.where(status: status) }
     end
   end
