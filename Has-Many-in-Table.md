@@ -26,8 +26,21 @@ Drawbacks:
 
 To get rid of the downsides you might want to use a counter cache column either via [ActiveRecord counter_cache](https://guides.rubyonrails.org/association_basics.html#options-for-belongs-to-counter-cache) or [`counter_culture` cem](https://github.com/magnusvk/counter_culture).
 
+Once you have a counter_cache installed and thus have `..._count` columns on your table you can do:
+
+```ruby
+```ruby
+Trestle::resource(:author) do 
+
+  table do
+    column :name # Author's name
+    column :book_count
+  end
+end
+```
+
 Note:
-* `counter_cache` columns aren't shown on the automatically generated tables and forms. (see https://github.com/TrestleAdmin/trestle/issues/318)
+* `counter_cache` columns aren't shown on the automatically generated tables and forms. (see https://github.com/TrestleAdmin/trestle/issues/318) because columns which end in `_count` are filtered by default.
 
 ## Link to tab
 
@@ -44,3 +57,21 @@ Trestle::resource(:author) do
   end
 end
 ```
+
+If you used the counter caches described above, then your implementation would look like this:
+
+```ruby
+Trestle::resource(:author) do 
+
+  table do
+    column :name # Author's name
+    column :book_count, sort: :book_count do |author|
+      link_to author.book_count, author_admin_path(author, anchor: "!tab-book")
+    end
+  end
+
+end
+```
+
+Note:
+* You need the separate `sort: :book_count` when you use the proc/block to customize the rendering.
