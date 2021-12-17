@@ -13,9 +13,9 @@ selectable_column(options={})               # Adds a column by which table rows 
 
 ### Column
 
-If no proc/block are given, then the field name is used as the database field name as well
+If no proc/block are given, then the field name is used as the database field name.
 
-If a `proc` or `block` is given, this is passed the instance to return the value to show. Please note that if you perform any database access here, these are going to be executed for each instance (row) which is currently visible in the table.
+If a `proc` or `block` is given, this is passed the instance to return the value to show. Please note that if you perform any database access here, these are going to be executed for each instance (row) which is currently visible in the table. This is also the reason why sorting is not available when you use `proc` or `block` (it would have to evaluate the result for each database entry).
 
 If both a `proc` and `block` are given, the `proc` takes precedence.
 
