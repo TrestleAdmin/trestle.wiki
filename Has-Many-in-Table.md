@@ -6,6 +6,8 @@ Let's assume that you have a `has_many` relationship between `Author` and `Book`
 
 ## Add column with `proc`/`&block`
 
+The following is a quick solution, with several drawbacks:
+
 ```ruby
 Trestle::resource(:author) do 
 
@@ -16,7 +18,16 @@ Trestle::resource(:author) do
 end
 ``` 
 
-Note: This will cause N+1 queries, since for each author `books.count` is called.
+Drawbacks: 
+* This will cause N+1 queries, since for each author `books.count` is called separately.
+* This will disable sorting, because the proc is only evaluated for the instances shown on the current page.
+
+## Using a counter cache column
+
+To get rid of the downsides you might want to use a counter cache column either via [ActiveRecord counter_cache](https://guides.rubyonrails.org/association_basics.html#options-for-belongs-to-counter-cache) or [`counter_culture` cem](https://github.com/magnusvk/counter_culture).
+
+Note:
+* `counter_cache` columns aren't shown on the automatically generated tables and forms. (see https://github.com/TrestleAdmin/trestle/issues/318)
 
 ## Link to tab
 
