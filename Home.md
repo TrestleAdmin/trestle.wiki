@@ -168,6 +168,7 @@ Trestle.resource(:projects) do
     end
   end
 end
+```
 
 This is equivalent to: 
 
