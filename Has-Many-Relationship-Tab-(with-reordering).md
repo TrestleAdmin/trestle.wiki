@@ -87,20 +87,20 @@ We'll need to authorise passing of our nested attributes. Open the `projects_adm
 
 ## 4. Add the sort column to our table
 We need to add an additional column to our table. This column will do 2 things:
-1. Show a drag and drop icon
+1. Show a drag-and-drop icon
 2. Store the current row's position
 
-Do do this, create the file `app/columns/sortable_column.rb` and paste the following code:
+To do this, create the file `app/columns/sortable_column.rb` and paste the following code:
 ```ruby
 class SortableColumn < Trestle::Table
-  attr_reader :table, :field, :options
+  attr_reader :field, :options
 
-  def initialize(table, field, options)
-    @table, @field, @options = table, field, options
+  def initialize(field, options = {})
+    @field, @options = field, options
   end
 
-  def renderer(template)
-    Renderer.new(self, template)
+  def renderer(table, template)
+    Renderer.new(self, table: table, template: template)
   end
 
   class Renderer < Trestle::Table::Column::Renderer
@@ -128,25 +128,26 @@ end
 Now we need to register this class so that we can use it in our Trestle tables. Paste the following at the end of your `trestle.rb` file:
 ```ruby
 class Trestle::Table::Builder
-  def sortable_column(field, options)
-    table.columns << SortableColumn.new(table, field, options)
+  def sortable_column(field, options = {})
+    table.columns << SortableColumn.new(field, options)
   end
 end
 ```
 
 Now we can add the `sortable_column` to our tables. Like so:
 ```ruby
-table collection: project.tasks.ordered, admin: :tasks, class: "sortable-table" do
+table collection: project.tasks.ordered, admin: :tasks, class: "sortable-table", autolink: false do
   sortable_column :position, collection: [:project, :tasks]
-  column :description
+  column :description, link: true
   actions
 end
 ```
 A few things are happening here:
-* We are using `project.tasks.ordered` as collection. This is to ensure that our tasks are always ordered by the `position` field.
+* We are using `project.tasks.ordered` as a collection. This is to ensure that our tasks are always ordered by the `position` field.
 * We add the `sortable-table` CSS class to add drag and drop capabilities to our table.
+* We disable autolink in the table to prevent misclicks from going to the task show page.
 * We are using the `sortable_column` that we just created.
 	* The first parameter is the name of the field that will hold the actual position.
-	* The second parameter is used to define the relationship between `Project` and `Task`. The first part has to be singular and the second part has to be plural. Otherwise it will not work properly.
+	* The second parameter is used to define the relationship between `Project` and `Task`. The first part has to be singular and the second part has to be plural. Otherwise, it will not work properly.
 
 ## 5. Test it out!
