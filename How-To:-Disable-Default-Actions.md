@@ -6,6 +6,7 @@ There are 7 default actions in Trestle:
 5. edit: Displays a form for editing an existing resource.
 6. update: Handles the update of an existing resource.
 7. destroy: Handles the deletion of a resource.
+
 You can customize these actions or remove them as needed. For example, in the `users_admin.rb` file, the `:new` and `:create` actions are removed:
 ```ruby
 Trestle.resource(:users, model: User, scope: Auth) do
