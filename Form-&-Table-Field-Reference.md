@@ -39,7 +39,11 @@ text_field :caption
 resource_states = Resource.states.keys.map { |state| [state.humanize, state] }
 select :state, resource_states
 ```
-
+with selected value
+```ruby
+resource_states = Resource.states.keys.map { |state| [state.humanize, state] }
+select :state, resource_states, { selected: resource.state }
+```
 ### Static Field
 ```ruby
 static_field :updated_at, resource.updated_at
